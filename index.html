@@ -3,96 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Light • Item IDs (v29.00)</title>
+  <title>Project Light • Item IDs</title>
   <style>
-    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: var(--text); padding: 24px 16px 60px; }
-    .container { max-width: 1150px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 24px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
-    header h1 { font-size: 1.7rem; color: var(--accent); margin-bottom: 6px; }
-    header p { color: var(--muted); font-size: 0.9rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
-    input[type="text"] { flex: 1 1 260px; padding: 11px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; }
-    input[type="text"]:focus { border-color: var(--accent); }
-    .btn { padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; }
-    .btn.active { background: var(--accent); color: #030712; border-color: var(--accent); }
-    .toggle { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; color: var(--muted); background: var(--card); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--c, var(--accent)); border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
-    .top { display: flex; align-items: center; gap: 11px; }
-    .ico { width: 52px; height: 52px; border-radius: 9px; background: #070b12; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
-    .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--c, var(--accent)); }
-    .name { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
-    .en { font-size: 0.78rem; color: var(--muted); }
-    .idbox { background: #070b12; border: 1px solid #1e293b; border-radius: 7px; padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer; }
-    .idbox:hover { border-color: var(--accent); }
-    .idtxt { font-family: Consolas, monospace; font-size: 0.75rem; color: #7dd3fc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cp { background: rgba(56,189,248,0.15); color: var(--accent); border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #030712; font-weight: 700; padding: 10px 16px; border-radius: 8px; opacity: 0; transition: 0.2s; pointer-events: none; }
-    .toast.show { opacity: 1; }
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f3f4f6; padding: 24px; max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; padding: 20px; background: #111827; border-radius: 12px; border: 1px solid #1f2937; }
+    h1 { color: #38bdf8; margin-bottom: 6px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    input[type="text"] { flex: 1 1 240px; padding: 10px; border-radius: 8px; border: 1px solid #1f2937; background: #111827; color: #fff; }
+    .btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #1f2937; background: #111827; color: #9ca3af; cursor: pointer; font-weight: 600; }
+    .btn.active { background: #38bdf8; color: #000; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-top: 3px solid var(--c); border-radius: 10px; padding: 12px; }
+    .idbox { background: #070b12; padding: 7px 9px; border-radius: 6px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: monospace; font-size: 0.78rem; color: #7dd3fc; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #38bdf8; color: #000; font-weight: 700; padding: 10px 16px; border-radius: 8px; display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>⚡ Project Light — Item IDs (Season 29 / v29.00)</h1>
-      <p>Кликни по предмету, чтобы скопировать команду для консоли игры</p>
-    </header>
-    <div class="controls">
-      <input type="text" id="q" placeholder="Поиск: Зевс, Gatekeeper, Pump, SR..." />
-      <button class="btn active" data-c="all">Все</button>
-      <button class="btn" data-c="mythic">Мифики</button>
-      <button class="btn" data-c="shotgun">Дробовики</button>
-      <button class="btn" data-c="ar">Автоматы</button>
-      <button class="btn" data-c="smg">ПП и Пистолеты</button>
-      <button class="btn" data-c="sniper">Снайперки</button>
-      <label class="toggle"><input type="checkbox" id="cmd" checked /><span>С командой <code>giveitem</code></span></label>
-    </div>
-    <div class="grid" id="grid"></div>
+  <header><h1>⚡ Project Light — Item IDs (v29.00)</h1><p>Нажми на ID, чтобы скопировать команду giveitem</p></header>
+  <div class="controls">
+    <input type="text" id="q" placeholder="Поиск: Зевс, Gatekeeper, Pump..." />
+    <button class="btn active" data-c="all">Все</button>
+    <button class="btn" data-c="mythic">Мифики</button>
+    <button class="btn" data-c="shotgun">Дробовики</button>
+    <button class="btn" data-c="ar">Автоматы</button>
+    <button class="btn" data-c="smg">ПП и Пистолеты</button>
+    <button class="btn" data-c="sniper">Снайперки</button>
   </div>
-  <div class="toast" id="toast">Скопировано!</div>
-  <script>
-    const DATA = [
-      ["Молнии Зевса (Мифик)", "Thunderbolt of Zeus", "WID_Athena_SunRose_Zeus_Lightning", "mythic", "#eab308", "Мифик", "⚡"],
-      ["Крылья Икара", "Wings of Icarus", "WID_Athena_SunRose_Wings", "mythic", "#a855f7", "Эпик", "🪽"],
-      ["Цепи Аида", "Chains of Hades", "WID_ChainWhip", "mythic", "#a855f7", "Эпик", "⛓️"],
-      ["Дробовик Привратник Цербера", "Cerberus Gatekeeper", "WID_Shotgun_Break_Cerberus_Athena_UR", "mythic", "#eab308", "Мифик", "🐺"],
-      ["Боевой автомат Ареса", "Ares Warforged AR", "WID_Assault_SunRose_HS_Athena_UR", "mythic", "#eab308", "Мифик", "⚔️"],
-      ["ПП Предвестник Аида", "Hades Harbinger SMG", "WID_SMG_SunRose_DPS_HS_Athena_UR_Boss", "mythic", "#eab308", "Мифик", "💀"],
-      ["Винтовка Зевса", "Zeus Huntress DMR", "WID_SunRose_ModularDMR_HS_Athena_UR", "mythic", "#eab308", "Мифик", "🏹"],
-      ["Привратник (Легенд.)", "Gatekeeper Shotgun", "WID_Shotgun_Break_Cerberus_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "🔫"],
-      ["Привратник (Эпик)", "Gatekeeper Shotgun", "WID_Shotgun_Break_Cerberus_Athena_VR", "shotgun", "#a855f7", "Эпик", "🔫"],
-      ["Помпа Молот (Легенд.)", "Hammer Pump Shotgun", "WID_Shotgun_Pump_Paprika_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "💥"],
-      ["Помпа Молот (Эпик)", "Hammer Pump Shotgun", "WID_Shotgun_Pump_Paprika_Athena_VR", "shotgun", "#a855f7", "Эпик", "💥"],
-      ["Автодробовик Ярость (Легенд.)", "Frenzy Auto Shotgun", "WID_Shotgun_Auto_Paprika_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "🔥"],
-      ["Боевой автомат (Легенд.)", "Warforged AR", "WID_Assault_SunRose_Athena_SR", "ar", "#f59e0b", "Легенд.", "🎯"],
-      ["Автомат Возмездие (Легенд.)", "Nemesis AR", "WID_Assault_Paprika_Heavy_Athena_HS_SR", "ar", "#f59e0b", "Легенд.", "🎯"],
-      ["Тактический автомат (Легенд.)", "Tactical AR", "WID_Assault_PistolCaliber_AR_Athena_SR_Ore_T03", "ar", "#f59e0b", "Легенд.", "🎯"],
-      ["DMR Охотница (Легенд.)", "Huntress DMR", "WID_SunRose_ModularDMR_Athena_SR", "ar", "#f59e0b", "Легенд.", "🔭"],
-      ["ПП Предвестник (Легенд.)", "Harbinger SMG", "WID_SMG_SunRose_DPS_Athena_SR", "smg", "#f59e0b", "Легенд.", "⚡"],
-      ["ПП Громовой залп (Легенд.)", "Thunder Burst SMG", "WID_SMG_Paprika_Burst_Athena_SR", "smg", "#f59e0b", "Легенд.", "⚡"],
-      ["Дигл / Hand Cannon (Легенд.)", "Hand Cannon", "WID_Pistol_HandCannon_Athena_SR_Ore_T03", "smg", "#f59e0b", "Легенд.", "🔫"],
-      ["Снайперка Жнец (Легенд.)", "Reaper Sniper Rifle", "WID_Sniper_Paprika_Athena_SR", "sniper", "#f59e0b", "Легенд.", "🎯"],
-      ["Снайперка Жнец (Эпик)", "Reaper Sniper Rifle", "WID_Sniper_Paprika_Athena_VR", "sniper", "#a855f7", "Эпик", "🎯"]
-    ];
-    let cat = "all";
-    const grid = document.getElementById("grid"), q = document.getElementById("q"), cmd = document.getElementById("cmd"), toast = document.getElementById("toast");
-    function cp(id) {
-      const t = cmd.checked ? "giveitem " + id : id;
-      navigator.clipboard.writeText(t);
-      toast.textContent = "Скопировано: " + t;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1800);
-    }
-    function draw() {
-      const s = q.value.toLowerCase();
-      grid.innerHTML = DATA.filter(x => (cat === "all" || x[3] === cat) && (x[0].toLowerCase().includes(s) || x[1].toLowerCase().includes(s) || x[2].toLowerCase().includes(s)))
-        .map(x => `<div class="card" style="--c:${x[4]}"><div class="top"><div class="ico">${x[6]}</div><div><div class="tag">${x[5]}</div><div class="name">${x[0]}</div><div class="en">${x[1]}</div></div></div><div class="idbox" onclick="cp('${x[2]}')"><span class="idtxt">${x[2]}</span><button class="cp">Копировать</button></div></div>`).join("");
-    }
-    document.querySelectorAll(".btn").forEach(b => b.onclick = () => { document.querySelectorAll(".btn").forEach(i => i.classList.remove("active")); b.classList.add("active"); cat = b.dataset.c; draw(); });
-    q.oninput = draw;
-    draw();
-  </script>
+  <div class="grid" id="grid"></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
 </body>
 </html>
