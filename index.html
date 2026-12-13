@@ -3,707 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Light • Item IDs (Fortnite v29.00 / C5S2)</title>
+  <title>Project Light • Item IDs (v29.00)</title>
   <style>
-    :root {
-      --bg: #090d16;
-      --card: #111827;
-      --card-hover: #172033;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-
-      --common: #9ca3af;
-      --uncommon: #22c55e;
-      --rare: #3b82f6;
-      --epic: #a855f7;
-      --legendary: #f59e0b;
-      --mythic: #eab308;
-    }
-
+    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top center, #0f172a 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 16px 60px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-      padding: 24px 16px;
-      background: rgba(17, 24, 39, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-    }
-
-    header h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #e0f2fe, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-box {
-      flex: 1 1 280px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-btn:hover {
-      background: var(--card-hover);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      color: #030712;
-      border-color: var(--accent);
-    }
-
-    .mode-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: var(--card);
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .mode-toggle input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      background: var(--card-hover);
-      border-color: #374151;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--rarity-color, var(--accent));
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .icon-wrap {
-      width: 64px;
-      height: 64px;
-      border-radius: 10px;
-      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.4) 100%);
-      border: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .icon-wrap img {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-    }
-
-    .icon-fallback {
-      font-size: 1.6rem;
-    }
-
-    .info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .rarity-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(255,255,255,0.08);
-      color: var(--rarity-color, #fff);
-    }
-
-    .cat-badge {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .id-box {
-      background: #070b12;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-
-    .id-box:hover {
-      border-color: var(--accent);
-    }
-
-    .id-text {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 0.78rem;
-      color: #7dd3fc;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .copy-btn {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.15s;
-    }
-
-    .id-box:hover .copy-btn {
-      background: var(--accent);
-      color: #030712;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0ea5e9;
-      color: #030712;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 100;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 16px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: var(--text); padding: 24px 16px 60px; }
+    .container { max-width: 1150px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    header h1 { font-size: 1.7rem; color: var(--accent); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
+    input[type="text"] { flex: 1 1 260px; padding: 11px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .btn { padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; }
+    .btn.active { background: var(--accent); color: #030712; border-color: var(--accent); }
+    .toggle { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; color: var(--muted); background: var(--card); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--c, var(--accent)); border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .top { display: flex; align-items: center; gap: 11px; }
+    .ico { width: 52px; height: 52px; border-radius: 9px; background: #070b12; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--c, var(--accent)); }
+    .name { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
+    .en { font-size: 0.78rem; color: var(--muted); }
+    .idbox { background: #070b12; border: 1px solid #1e293b; border-radius: 7px; padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer; }
+    .idbox:hover { border-color: var(--accent); }
+    .idtxt { font-family: Consolas, monospace; font-size: 0.75rem; color: #7dd3fc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cp { background: rgba(56,189,248,0.15); color: var(--accent); border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #030712; font-weight: 700; padding: 10px 16px; border-radius: 8px; opacity: 0; transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>⚡ Project Light — Item IDs (Season 29 / v29.00)</h1>
-      <p>Нажми на ID любого предмета, чтобы скопировать его (или готовую команду <code>giveitem</code> для консоли).</p>
+      <p>Кликни по предмету, чтобы скопировать команду для консоли игры</p>
     </header>
-
     <div class="controls">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Поиск по названию или WID (например: Gatekeeper, Зевс, Pump, UR)..." />
-      </div>
-
-      <div class="filters" id="categoryFilters">
-        <button class="filter-btn active" data-cat="all">Все</button>
-        <button class="filter-btn" data-cat="mythic">Мифики и Боги</button>
-        <button class="filter-btn" data-cat="shotgun">Дробовики</button>
-        <button class="filter-btn" data-cat="ar">Автоматы и DMR</button>
-        <button class="filter-btn" data-cat="smg">ПП и Пистолеты</button>
-        <button class="filter-btn" data-cat="sniper">Снайперки</button>
-      </div>
-
-      <label class="mode-toggle" title="Копировать сразу с командой giveitem">
-        <input type="checkbox" id="cmdToggle" checked />
-        <span>Копировать с <code>giveitem</code></span>
-      </label>
+      <input type="text" id="q" placeholder="Поиск: Зевс, Gatekeeper, Pump, SR..." />
+      <button class="btn active" data-c="all">Все</button>
+      <button class="btn" data-c="mythic">Мифики</button>
+      <button class="btn" data-c="shotgun">Дробовики</button>
+      <button class="btn" data-c="ar">Автоматы</button>
+      <button class="btn" data-c="smg">ПП и Пистолеты</button>
+      <button class="btn" data-c="sniper">Снайперки</button>
+      <label class="toggle"><input type="checkbox" id="cmd" checked /><span>С командой <code>giveitem</code></span></label>
     </div>
-
-    <div class="grid" id="itemsGrid"></div>
+    <div class="grid" id="grid"></div>
   </div>
-
-  <div class="toast" id="toast">Скопировано в буфер!</div>
-
+  <div class="toast" id="toast">Скопировано!</div>
   <script>
-    const ITEMS = [
-      // Мифики и предметы богов 29 сезона
-      {
-        name: "Молнии Зевса (Мифик)",
-        en: "Thunderbolt of Zeus (Mythic)",
-        id: "WID_Athena_SunRose_Zeus_Lightning",
-        rarity: "mythic",
-        rarityLabel: "Мифик",
-        cat: "mythic",
-        catLabel: "Способность богов",
-        emoji: "⚡",
-        img: "https://fortnite-api.com"
-      },
-      {
-        name: "Молнии Зевса (Редкие)",
-        en: "Thunderbolt of Zeus (Rare)",
-        id: "WID_Athena_SunRose_Zeus_Lightning_R",
-        rarity: "rare",
-        rarityLabel: "Редкий",
-        cat: "mythic",
-        catLabel: "Способность богов",
-        emoji: "⚡",
-        img: ""
-      },
-      {
-        name: "Крылья Икара",
-        en: "Wings of Icarus",
-        id: "WID_Athena_SunRose_Wings",
-        rarity: "epic",
-        rarityLabel: "Эпический",
-        cat: "mythic",
-        catLabel: "Мобильность",
-        emoji: "🪽",
-        img: ""
-      },
-      {
-        name: "Цепи Аида",
-        en: "Chains of Hades",
-        id: "WID_ChainWhip",
-        rarity: "epic",
-        rarityLabel: "Эпический",
-        cat: "mythic",
-        catLabel: "Оружие богов",
-        emoji: "⛓️",
-        img: ""
-      },
-      {
-        name: "Дробовик Привратник Цербера",
-        en: "Cerberus' Gatekeeper Shotgun",
-        id: "WID_Shotgun_Break_Cerberus_Athena_UR",
-        rarity: "mythic",
-        rarityLabel: "Мифик",
-        cat: "mythic",
-        catLabel: "Босс: Цербер",
-        emoji: "🐺",
-        img: ""
-      },
-      {
-        name: "Боевой автомат Ареса",
-        en: "Ares' Warforged Assault Rifle",
-        id: "WID_Assault_SunRose_HS_Athena_UR",
-        rarity: "mythic",
-rarityLabel: "Мифик",
-cat: "mythic",
-catLabel: "Босс: Арес",
-emoji: "⚔️",
-img: ""
-},
-{
-name: "ПП Предвестник Аида",
-en: "Hades' Harbinger SMG",
-id: "WID_SMG_SunRose_DPS_HS_Athena_UR_Boss",
-rarity: "mythic",
-rarityLabel: "Мифик",
-cat: "mythic",
-catLabel: "Босс: Аид",
-emoji: "💀",
-img: ""
-},
-{
-name: "Пехотная винтовка Зевса",
-en: "Zeus' Huntress DMR",
-id: "WID_SunRose_ModularDMR_HS_Athena_UR",
-rarity: "mythic",
-rarityLabel: "Мифик",
-cat: "mythic",
-catLabel: "Босс: Зевс",
-emoji: "🏹",
-img: ""
-},
-// Дробовики
-{
-name: "Дробовик «Привратник» (Легенд.)",
-en: "Gatekeeper Shotgun (Legendary)",
-id: "WID_Shotgun_Break_Cerberus_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "🔫",
-img: ""
-},
-{
-name: "Дробовик «Привратник» (Эпик)",
-en: "Gatekeeper Shotgun (Epic)",
-id: "WID_Shotgun_Break_Cerberus_Athena_VR",
-rarity: "epic",
-rarityLabel: "Эпический",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "🔫",
-img: ""
-},
-{
-name: "Дробовик «Привратник» (Редкий)",
-en: "Gatekeeper Shotgun (Rare)",
-id: "WID_Shotgun_Break_Cerberus_Athena_R",
-rarity: "rare",
-rarityLabel: "Редкий",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "🔫",
-img: ""
-},
-{
-name: "Помповый дробовик «Молот» (Легенд.)",
-en: "Hammer Pump Shotgun (Legendary)",
-id: "WID_Shotgun_Pump_Paprika_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "💥",
-img: ""
-},
-{
-name: "Помповый дробовик «Молот» (Эпик)",
-en: "Hammer Pump Shotgun (Epic)",
-id: "WID_Shotgun_Pump_Paprika_Athena_VR",
-rarity: "epic",
-rarityLabel: "Эпический",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "💥",
-img: ""
-},
-{
-name: "Автодробовик «Ярость» (Легенд.)",
-en: "Frenzy Auto Shotgun (Legendary)",
-id: "WID_Shotgun_Auto_Paprika_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "shotgun",
-catLabel: "Дробовик",
-emoji: "🔥",
-img: ""
-},
-// Автоматы и DMR
-{
-name: "Боевой автомат (Легенд.)",
-en: "Warforged Assault Rifle (Legendary)",
-id: "WID_Assault_SunRose_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "ar",
-catLabel: "Автомат",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Боевой автомат (Эпик)",
-en: "Warforged Assault Rifle (Epic)",
-id: "WID_Assault_SunRose_Athena_VR",
-rarity: "epic",
-rarityLabel: "Эпический",
-cat: "ar",
-catLabel: "Автомат",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Автомат «Возмездие» (Легенд.)",
-en: "Nemesis AR (Legendary)",
-id: "WID_Assault_Paprika_Heavy_Athena_HS_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "ar",
-catLabel: "Автомат",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Тактический автомат (Легенд.)",
-en: "Tactical Assault Rifle (Legendary)",
-id: "WID_Assault_PistolCaliber_AR_Athena_SR_Ore_T03",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "ar",
-catLabel: "Автомат",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Пехотная винтовка «Охотница» (Легенд.)",
-en: "Huntress DMR (Legendary)",
-id: "WID_SunRose_ModularDMR_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "ar",
-catLabel: "DMR",
-emoji: "🔭",
-img: ""
-},
-// ПП и Пистолеты
-{
-name: "ПП «Предвестник» (Легенд.)",
-en: "Harbinger SMG (Legendary)",
-id: "WID_SMG_SunRose_DPS_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "smg",
-catLabel: "ПП",
-emoji: "⚡",
-img: ""
-},
-{
-name: "ПП «Громовой залп» (Легенд.)",
-en: "Thunder Burst SMG (Legendary)",
-id: "WID_SMG_Paprika_Burst_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "smg",
-catLabel: "ПП",
-emoji: "⚡",
-img: ""
-},
-{
-name: "Тяжёлый пистолет / Дигл (Легенд.)",
-en: "Hand Cannon (Legendary)",
-id: "WID_Pistol_HandCannon_Athena_SR_Ore_T03",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "smg",
-catLabel: "Пистолет",
-emoji: "🔫",
-img: ""
-},
-{
-name: "Пистолет «Рейнджер» (Легенд.)",
-en: "Ranger Pistol (Legendary)",
-id: "WID_Pistol_Paprika_Auto_Athena_HS_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "smg",
-catLabel: "Пистолет",
-emoji: "🔫",
-img: ""
-},
-// Снайперки
-{
-name: "Снайперская винтовка «Жнец» (Легенд.)",
-en: "Reaper Sniper Rifle (Legendary)",
-id: "WID_Sniper_Paprika_Athena_SR",
-rarity: "legendary",
-rarityLabel: "Легендарный",
-cat: "sniper",
-catLabel: "Снайперка",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Снайперская винтовка «Жнец» (Эпик)",
-en: "Reaper Sniper Rifle (Epic)",
-id: "WID_Sniper_Paprika_Athena_VR",
-rarity: "epic",
-rarityLabel: "Эпический",
-cat: "sniper",
-catLabel: "Снайперка",
-emoji: "🎯",
-img: ""
-},
-{
-name: "Снайперская винтовка «Жнец» (Редкая)",
-en: "Reaper Sniper Rifle (Rare)",
-id: "WID_Sniper_Paprika_Athena_R",
-rarity: "rare",
-rarityLabel: "Редкий",
-cat: "sniper",
-catLabel: "Снайперка",
-emoji: "🎯",
-img: ""
-}
-];
-const rarityColors = {
-common: "var(--common)",
-uncommon: "var(--uncommon)",
-rare: "var(--rare)",
-epic: "var(--epic)",
-legendary: "var(--legendary)",
-mythic: "var(--mythic)"
-};
-const grid = document.getElementById("itemsGrid");
-const searchInput = document.getElementById("searchInput");
-const cmdToggle = document.getElementById("cmdToggle");
-const toast = document.getElementById("toast");
-let currentCat = "all";
-let toastTimer;
-function showToast(text) {
-toast.textContent = text;
-toast.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
-}
-function copyId(itemId) {
-const payload = cmdToggle.checked ? giveitem ${itemId} : itemId;
-navigator.clipboard.writeText(payload).then(() => {
-showToast(Скопировано: ${payload});
-});
-}
-function render() {
-const query = searchInput.value.trim().toLowerCase();
-const filtered = ITEMS.filter(item => {
-const matchCat = currentCat === "all" || item.cat === currentCat;
-const matchText =
-item.name.toLowerCase().includes(query) ||
-item.en.toLowerCase().includes(query) ||
-item.id.toLowerCase().includes(query);
-return matchCat && matchText;
-});
-if (!filtered.length) {
-grid.innerHTML = <div class="empty">Ничего не найдено по запросу «${searchInput.value}»</div>;
-return;
-}
-grid.innerHTML = filtered.map(item => {
-const color = rarityColors[item.rarity] || "var(--accent)";
-const iconHtml = item.img
-? <img src="${item.img}" alt="${item.en}" onerror="this.outerHTML='<span class=\\'icon-fallback\\'>${item.emoji}</span>'" />
-: <span class="icon-fallback">${item.emoji}</span>;
-return <div class="card" style="--rarity-color: ${color}"> <div class="card-top"> <div class="icon-wrap">${iconHtml}</div> <div class="info"> <div class="badge-row"> <span class="rarity-badge">${item.rarityLabel}</span> <span class="cat-badge">• ${item.catLabel}</span> </div> <div class="title" title="${item.name}">${item.name}</div> <div class="subtitle">${item.en}</div> </div> </div> <div class="id-box" onclick="copyId('${item.id}')" title="Нажми, чтобы скопировать"> <span class="id-text">${item.id}</span> <button class="copy-btn" type="button">Копировать</button> </div> </div>;
-}).join("");
-}
-document.getElementById("categoryFilters").addEventListener("click", (e) => {
-if (!e.target.classList.contains("filter-btn")) return;
-document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-e.target.classList.add("active");
-currentCat = e.target.dataset.cat;
-render();
-});
-searchInput.addEventListener("input", render);
-render();
+    const DATA = [
+      ["Молнии Зевса (Мифик)", "Thunderbolt of Zeus", "WID_Athena_SunRose_Zeus_Lightning", "mythic", "#eab308", "Мифик", "⚡"],
+      ["Крылья Икара", "Wings of Icarus", "WID_Athena_SunRose_Wings", "mythic", "#a855f7", "Эпик", "🪽"],
+      ["Цепи Аида", "Chains of Hades", "WID_ChainWhip", "mythic", "#a855f7", "Эпик", "⛓️"],
+      ["Дробовик Привратник Цербера", "Cerberus Gatekeeper", "WID_Shotgun_Break_Cerberus_Athena_UR", "mythic", "#eab308", "Мифик", "🐺"],
+      ["Боевой автомат Ареса", "Ares Warforged AR", "WID_Assault_SunRose_HS_Athena_UR", "mythic", "#eab308", "Мифик", "⚔️"],
+      ["ПП Предвестник Аида", "Hades Harbinger SMG", "WID_SMG_SunRose_DPS_HS_Athena_UR_Boss", "mythic", "#eab308", "Мифик", "💀"],
+      ["Винтовка Зевса", "Zeus Huntress DMR", "WID_SunRose_ModularDMR_HS_Athena_UR", "mythic", "#eab308", "Мифик", "🏹"],
+      ["Привратник (Легенд.)", "Gatekeeper Shotgun", "WID_Shotgun_Break_Cerberus_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "🔫"],
+      ["Привратник (Эпик)", "Gatekeeper Shotgun", "WID_Shotgun_Break_Cerberus_Athena_VR", "shotgun", "#a855f7", "Эпик", "🔫"],
+      ["Помпа Молот (Легенд.)", "Hammer Pump Shotgun", "WID_Shotgun_Pump_Paprika_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "💥"],
+      ["Помпа Молот (Эпик)", "Hammer Pump Shotgun", "WID_Shotgun_Pump_Paprika_Athena_VR", "shotgun", "#a855f7", "Эпик", "💥"],
+      ["Автодробовик Ярость (Легенд.)", "Frenzy Auto Shotgun", "WID_Shotgun_Auto_Paprika_Athena_SR", "shotgun", "#f59e0b", "Легенд.", "🔥"],
+      ["Боевой автомат (Легенд.)", "Warforged AR", "WID_Assault_SunRose_Athena_SR", "ar", "#f59e0b", "Легенд.", "🎯"],
+      ["Автомат Возмездие (Легенд.)", "Nemesis AR", "WID_Assault_Paprika_Heavy_Athena_HS_SR", "ar", "#f59e0b", "Легенд.", "🎯"],
+      ["Тактический автомат (Легенд.)", "Tactical AR", "WID_Assault_PistolCaliber_AR_Athena_SR_Ore_T03", "ar", "#f59e0b", "Легенд.", "🎯"],
+      ["DMR Охотница (Легенд.)", "Huntress DMR", "WID_SunRose_ModularDMR_Athena_SR", "ar", "#f59e0b", "Легенд.", "🔭"],
+      ["ПП Предвестник (Легенд.)", "Harbinger SMG", "WID_SMG_SunRose_DPS_Athena_SR", "smg", "#f59e0b", "Легенд.", "⚡"],
+      ["ПП Громовой залп (Легенд.)", "Thunder Burst SMG", "WID_SMG_Paprika_Burst_Athena_SR", "smg", "#f59e0b", "Легенд.", "⚡"],
+      ["Дигл / Hand Cannon (Легенд.)", "Hand Cannon", "WID_Pistol_HandCannon_Athena_SR_Ore_T03", "smg", "#f59e0b", "Легенд.", "🔫"],
+      ["Снайперка Жнец (Легенд.)", "Reaper Sniper Rifle", "WID_Sniper_Paprika_Athena_SR", "sniper", "#f59e0b", "Легенд.", "🎯"],
+      ["Снайперка Жнец (Эпик)", "Reaper Sniper Rifle", "WID_Sniper_Paprika_Athena_VR", "sniper", "#a855f7", "Эпик", "🎯"]
+    ];
+    let cat = "all";
+    const grid = document.getElementById("grid"), q = document.getElementById("q"), cmd = document.getElementById("cmd"), toast = document.getElementById("toast");
+    function cp(id) {
+      const t = cmd.checked ? "giveitem " + id : id;
+      navigator.clipboard.writeText(t);
+      toast.textContent = "Скопировано: " + t;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function draw() {
+      const s = q.value.toLowerCase();
+      grid.innerHTML = DATA.filter(x => (cat === "all" || x[3] === cat) && (x[0].toLowerCase().includes(s) || x[1].toLowerCase().includes(s) || x[2].toLowerCase().includes(s)))
+        .map(x => `<div class="card" style="--c:${x[4]}"><div class="top"><div class="ico">${x[6]}</div><div><div class="tag">${x[5]}</div><div class="name">${x[0]}</div><div class="en">${x[1]}</div></div></div><div class="idbox" onclick="cp('${x[2]}')"><span class="idtxt">${x[2]}</span><button class="cp">Копировать</button></div></div>`).join("");
+    }
+    document.querySelectorAll(".btn").forEach(b => b.onclick = () => { document.querySelectorAll(".btn").forEach(i => i.classList.remove("active")); b.classList.add("active"); cat = b.dataset.c; draw(); });
+    q.oninput = draw;
+    draw();
   </script>
 </body>
 </html>
